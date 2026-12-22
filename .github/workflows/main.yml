@@ -1,0 +1,19 @@
+name: Compilar mod
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - run: unzip -o lutaanime-v2.zip
+      - run: sh gradlew build
+        working-directory: lutaanime
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mod
+          path: lutaanime/build/libs/*.jar
