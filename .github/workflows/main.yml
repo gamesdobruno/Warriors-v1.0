@@ -15,5 +15,5 @@ jobs:
         working-directory: lutaanime
       - uses: actions/upload-artifact@v4
         with:
-          name: mod
+          name: MENU-NOVO
           path: lutaanime/build/libs/*.jar
